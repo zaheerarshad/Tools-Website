@@ -6,140 +6,148 @@
   <title>100 Tools - Free Online Utility Tools</title>
   <meta name="description" content="Free online tools for PDF, Word, Images, Audio, Video, Compression and more. No installation required. Fast, reliable and secure." />
   <meta name="keywords" content="online tools, free tools, pdf tools, word tools, image tools, convert pdf, compress image, merge pdf, split pdf, word to pdf, pdf to word" />
+  <meta property="og:title" content="100 Tools - Free Online Utility Tools" />
+  <meta property="og:description" content="Free online tools for PDF, Word, Images, Audio, Video, Compression and more. No installation required. Fast, reliable and secure." />
+  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
   <style>
     :root {
-      --primary: 262 83% 57%;
-      --primary-foreground: 210 40% 98%;
+      --primary: 160 85% 52%;
       --secondary: 210 10% 90%;
-      --muted: 210 10% 96%;
-      --border: 210 20% 90%;
-      --background: 0 0% 100%;
-      --foreground: 220 10% 10%;
-      --accent: 262 83% 60%;
+      --dark: 210 10% 10%;
+      --light: 0 0% 100%;
+      --gray: 210 10% 95%;
+      --radius: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      color: hsl(var(--foreground));
-      background-color: hsl(var(--background));
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--dark);
+      background: var(--light);
       min-height: 100vh;
+      line-height: 1.6;
     }
 
     .btn-primary {
-      background-color: hsl(var(--primary));
-      border-color: hsl(var(--primary));
-      color: hsl(var(--primary-foreground));
+      background: hsl(var(--primary));
+      border: none;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      transition: opacity 0.2s;
     }
 
-    .btn-primary:hover {
-      background-color: hsl(var(--accent));
-      border-color: hsl(var(--accent));
-    }
+    .btn-primary:hover { opacity: 0.9; }
 
-    .card {
-      border: 1px solid hsl(var(--border));
-      border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      transition: box-shadow 0.2s;
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-
-    .gradient-text {
-      background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+    .gradient {
+      background: linear-gradient(90deg, hsl(var(--primary)), hsl(160, 85%, 60%));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .tool-card {
-      background: white;
-    }
+    .text-primary { color: hsl(var(--primary)); }
 
     .stats-box {
-      background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+      background: linear-gradient(135deg, hsl(var(--primary)), hsl(160, 85%, 60%));
       color: white;
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .tool-card {
+      background: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .card {
+      border: 1px solid hsl(var(--gray));
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 768px) {
+      .stats-box { padding: 1.5rem; }
     }
   </style>
 </head>
 <body>
   <div id="root">
     <!-- Loading Spinner -->
-    <div id="loading" class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-      <div class="text-center">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-          <span class="visually-hidden">Loading...</span>
-        </div>
-        <p class="mt-3 text-muted">Loading 100 Tools...</p>
-      </div>
+    <div id="preloader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:white;display:flex;justify-content:center;align-items:center;z-index:9999">
+      <div style="width:50px;height:50px;border:4px solid #f3f3f3;border-top:4px solid hsl(var(--primary));border-radius:50%;animation:spin 1s linear infinite;"></div>
     </div>
 
-    <!-- Header -->
-    <header class="sticky top-0 z-50 w-full border-b border-border bg-background/95">
+    <header style="background:white;box-shadow:0 2px 4px rgba(0,0,0,0.1);position:sticky;top:0;z-index:100;">
       <div class="container py-3">
-        <div class="d-flex justify-content-between align-items-center">
-          <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-dark">
-            <i class="bi bi-file-eartext fs-4 text-primary"></i>
-            <span class="fw-bold fs-4 gradient-text">100Tools</span>
+        <nav class="d-flex justify-content-between align-items-center">
+          <a href="#" class="text-decoration-none">
+            <h1 class="h4 m-0 gradient fw-bold">100Tools</h1>
           </a>
           <nav class="d-none d-md-block">
             <div class="d-flex gap-4">
-              <a href="#" class="text-dark text-decoration-none">Home</a>
-              <a href="#" class="text-dark text-decoration-none">All Tools</a>
-              <a href="#" class="text-dark text-decoration-none">PDF</a>
-              <a href="#" class="text-dark text-decoration-none">Images</a>
-              <a href="#" class="text-dark text-extension-none">Convert</a>
+              <a href="/" class="text-dark text-decoration-none">Home</a>
+              <a href="/tools" class="text-dark text-decoration-none">All Tools</a>
+              <a href="/tools/pdf" class="text-dark text-decoration-none">PDF</a>
+              <a href="/tools/image" class="text-dark text-decoration-none">Images</a>
             </div>
           </nav>
-          <button class="btn btn-outline-primary d-md-none" onclick="toggleMenu()">
-            <i class="bi bi-three-dots-vertical"></i>
-          </button>
-        </div>
+        </nav>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="container py-5">
       <section class="text-center mb-5">
         <h1 class="display-4 fw-bold mb-3">
-          <span class="gradient-text">100 Free Online Tools</span>
+          <span class="gradient">100 Free Online Tools</span>
         </h1>
-        <p class="lead text-muted mb-4">Free online tools for PDF, Word, Images, Audio, Video, Compression and more. No installation required. Fast, reliable and secure.</p>
-        <a href="#tools" class="btn btn-primary btn-lg">Browse All Tools</a>
+        <p class="lead text-muted mb-4" style="max-width: 600px; margin: 0 auto;">
+          Free online tools for PDF, Word, Images, Audio, Video, Compression and more.
+        </p>
+        <a href="/tools" class="btn btn-primary btn-lg">Browse All Tools</a>
       </section>
 
-      <!-- Stats -->
-      <section class="stats-box text-center py-4 mb-5 rounded">
+      <section class="stats-box mb-5 rounded">
         <div class="row text-center">
           <div class="col-6 col-md-3">
-            <div class="display-6 fw-bold">60+</div>
-            <div class="small">Online Tools</div>
+            <h2 class="h3 mb-1">60+</h2>
+            <small>Online Tools</small>
           </div>
           <div class="col-6 col-md-3">
-            <div class="display-6 fw-bold">1M+</div>
-            <div class="small">Files Processed</div>
+            <h2 class="h3 mb-1">1M+</h2>
+            <small>Files Processed</small>
           </div>
           <div class="col-6 col-md-3">
-            <div class="display-6 fw-bold">50+</div>
-            <div class="small">Countries Served</div>
+            <h2 class="h3 mb-1">50+</h2>
+            <small>Countries</small>
           </div>
           <div class="col-6 col-md-3">
-            <div class="display-6 fw-bold">99.9%</div>
-            <div class="small">Uptime</div>
+            <h2 class="h3 mb-1">99.9%</h2>
+            <small>Uptime</small>
           </div>
         </div>
       </section>
 
-      <!-- PDF Tools -->
       <section id="tools" class="mb-5">
-        <h2 class="text-center mb-4">PDF Tools</h2>
+        <h2 class="text-center mb-5">Featured Tools</h2>
         <div class="row g-4">
+          <div class="col-12">
+            <h4 class="mb-4 text-primary">PDF Tools</h4>
+          </div>
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card tool-card h-100">
               <div class="card-body">
@@ -147,7 +155,7 @@
                 <p class="card-text text-muted">Reduce PDF file size significantly without losing quality</p>
               </div>
               <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
+                <a href="/tools/pdf/compress-pdf" class="text-primary text-decoration-none">Use Tool →</a>
               </div>
             </div>
           </div>
@@ -158,7 +166,7 @@
                 <p class="card-text text-muted">Combine multiple PDF files into one document</p>
               </div>
               <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
+                <a href="/tools/pdf/merge-pdf" class="text-primary text-decoration-none">Use Tool →</a>
               </div>
             </div>
           </div>
@@ -169,35 +177,14 @@
                 <p class="card-text text-muted">Split large PDF files into smaller documents</p>
               </div>
               <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
+                <a href="/tools/pdf/split-pdf" class="text-primary text-decoration-none">Use Tool →</a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Word Tools -->
-      <section class="mb-5">
-        <h2 class="text-center mb-4">Word Tools</h2>
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-4">
-            <div class="card tool-card h-100">
-              <div class="card-body">
-                <h5 class="card-title">Word to PDF</h5>
-                <p class="card-text text-muted">Convert Word documents to PDF format</p>
-              </div>
-              <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
-              </div>
-            </div>
+          <div class="col-12">
+            <h4 class="mb-4 text-primary">Image Tools</h4>
           </div>
-        </div>
-      </section>
-
-      <!-- Image Tools -->
-      <section class="mb-5">
-        <h2 class="text-center mb-4">Image Tools</h2>
-        <div class="row g-4">
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card tool-card h-100">
               <div class="card-body">
@@ -205,17 +192,14 @@
                 <p class="card-text text-muted">Reduce JPG file size without quality loss</p>
               </div>
               <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
+                <a href="/tools/image/compress-jpg" class="text-primary text-decoration-none">Use Tool →</a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Text Tools -->
-      <section class="mb-5">
-        <h2 class="text-center mb-4">Text Tools</h2>
-        <div class="row g-4">
+          <div class="col-12">
+            <h4 class="mb-4 text-primary">Text Tools</h4>
+          </div>
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card tool-card h-100">
               <div class="card-body">
@@ -223,23 +207,21 @@
                 <p class="card-text text-muted">Convert text to lowercase letters</p>
               </div>
               <div class="card-footer bg-transparent">
-                <a href="#" class="text-primary text-decoration-none">Use Tool →</a>
+                <a href="/tools/text/lowercase" class="text-primary text-decoration-none">Use Tool →</a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="bg-gradient text-center py-5 rounded mb-5">
-        <h2 class="fw-bold mb-3">Need More Tools?</h2>
-        <p class="mb-4">We're continuously adding new tools for your productivity</p>
-        <button class="btn btn-light">Subscribe for Updates</button>
+      <section class="text-center py-5 bg-light rounded">
+        <h2 class="fw-bold mb-3">Ready to Get Started?</h2>
+        <p class="text-muted mb-4">Join 1M+ users who trust our tools</p>
+        <button class="btn btn-primary">Start Using Tools</button>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-light py-4 mt-5">
+    <footer class="bg-dark text-white py-4 mt-5">
       <div class="container">
         <div class="row">
           <div class="col-12 col-md-4 mb-3 mb-md-0">
@@ -249,37 +231,45 @@
           <div class="col-12 col-md-4 mb-3 mb-md-0">
             <h6>Categories</h6>
             <ul class="list-unstyled">
-              <li><a href="#" class="text-decoration-none">PDF Tools</a></li>
-              <li><a href="#" class="text-decoration-none">Image Tools</a></li>
-              <li><a href="#" class="text-decoration-none">Text Tools</a></li>
+              <li><a href="/tools/pdf" class="text-white-50 text-decoration-none">PDF Tools</a></li>
+              <li><a href="/tools/image" class="text-white-50 text-decoration-none">Image Tools</a></li>
+              <li><a href="/tools/text" class="text-white-50 text-decoration-none">Text Tools</a></li>
             </ul>
           </div>
           <div class="col-12 col-md-4">
-            <h6>Connect</h6>
-            <p class="small"><i class="bi bi-envelope"></i> support@100tools.com</p>
+            <h6>Contact</h6>
+            <p class="small">support@100tools.com</p>
           </div>
         </div>
-        <hr class="my-3">
-        <p class="text-center small">&copy; 2024 100 Tools. All rights reserved.</p>
+        <hr class="border-secondary">
+        <p class="text-center small">&copy; 2024 100Tools. All rights reserved.</p>
       </div>
     </footer>
   </div>
 
-  <script>
-    function toggleMenu() {
-      const menu = document.querySelector('nav');
-      if (menu) {
-        alert('Mobile menu would open here');
-      }
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
+  </style>
 
-    // Hide loading spinner and show content
+  <script>
     window.addEventListener('load', function() {
-      const loading = document.getElementById('loading');
-      if (loading) {
-        loading.style.display = 'none';
-      }
+      document.getElementById('preloader').style.display = 'none';
+    });
+
+    document.querySelectorAll('a[href^="/"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        // Handle navigation - for SPA, you might need React Router
+      });
     });
   </script>
+
+  <!-- React CDN (async for better loading) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-router-dom@6/umd/react-router-dom.production.min.js" crossorigin></script>
+  <script src="/src/app.js"></script>
 </body>
 </html>
